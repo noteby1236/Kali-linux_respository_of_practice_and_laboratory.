@@ -1,0 +1,71 @@
+---COMANDOS DE GIT CON KALI PARA EL REPOSITORIO DE GITHUB---
+git --version
+  -Mira la ultima version de git, kali ya viene con git preinstalado en la t	
+   terminal
+  
+SUDO APT UPDATE && SUDO APT INSTALL -Y GIT PARA VERIFICAR GIT
+  -sudo apt update: actualiza el índice de paquetes de los repositorios 
+   oficiales de Kali.
+  -sudo apt install -y git: instala Git y responde Yes (-y) automáticamente 
+   si no estaba presente.
+   
+ ---COMANDOS PARA SUBIR AL REPO---
+ git config --global user.name "Tu Nombre o Usuario"
+   -define el nombre que quedará registrado en tus confirmaciones (commits).
+
+git config --global user.email "tu-correo@ejemplo.com"
+  -asocia el correo a tus commits (usa el correo de tu cuenta de GitHub o 
+   tu  dirección noreply de GitHub).
+
+git config --list
+  -muestra la configuración global activa.
+  
+---CONEXION A GITHUB---
+git init
+  -git init: inicializa un repositorio Git local (crea la carpeta    
+   oculta .git para seguir los cambios).
+
+cd ~/ruta/a/tu/repositorio
+  -cd ~/ruta/a/tu/repositorio: mueve la terminal a la carpeta local donde 
+   está tu README.md y tus archivos.
+   
+git branch -M main
+   -git branch -M main: establece main como nombre de la rama principal.
+
+    Verificación: ejecuta GIT STATUS y confirma que indica que estás en la  
+    rama main.
+    
+---CONECTAR AL REPOSITORIO DESEADO---
+git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+  -git remote add origin <URL>: enlaza tu repositorio local con el de 
+   GitHub  usando el nombre corto origin
+ 
+git remote -v
+  -git remote -v: muestra las URLs configuradas para descargar (fetch) y  
+   subir (push) cambios.
+   
+---ACTUALIZAR Y SUBIR EL README---
+git status
+  -git status: revisa qué archivos fueron creados o modificados.
+
+git add README.md
+  -git add README.md: prepara README.md en el área de preparación (staging) para incluirlo en el guardado.
+  
+git commit -m ""
+  -git commit -m "...": guarda los cambios preparados en el historial  
+   local   con un mensaje claro.
+   
+ git push -u origin main
+   -git push -u origin main: sube los commits de main a GitHub (origin) y  
+    guarda -u para que en futuras subidas baste con git push
+
+
+---ACTUALIZAR URL DEL REPO DE GIT---
+git remote set-url origin https://github.com/noteby1236/Kali-linux_respository_of_practice_and_laboratory.git
+
+
+---IMPORTANTE CLAVE DE TOKEN DE GITHUB---
+
+
+
+
