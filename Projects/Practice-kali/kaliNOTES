@@ -1,71 +1,129 @@
 ---COMANDOS DE GIT CON KALI PARA EL REPOSITORIO DE GITHUB---
+
 git --version
-  -Mira la ultima version de git, kali ya viene con git preinstalado en la t	
-   terminal
-  
-SUDO APT UPDATE && SUDO APT INSTALL -Y GIT PARA VERIFICAR GIT
-  -sudo apt update: actualiza el índice de paquetes de los repositorios 
-   oficiales de Kali.
-  -sudo apt install -y git: instala Git y responde Yes (-y) automáticamente 
-   si no estaba presente.
-   
- ---COMANDOS PARA SUBIR AL REPO---
- git config --global user.name "Tu Nombre o Usuario"
-   -define el nombre que quedará registrado en tus confirmaciones (commits).
+
+Muestra la versión de Git instalada en la terminal; Kali Linux suele incluirlo preinstalado.
+
+sudo apt update && sudo apt install -y git
+
+sudo apt update: actualiza el índice de paquetes de los repositorios oficiales de Kali.
+
+sudo apt install -y git: instala Git y responde Yes (-y) automáticamente si no estaba presente.
+
+---COMANDOS PARA SUBIR AL REPO---
+
+git config --global user.name "Tu Nombre o Usuario"
+
+Define el nombre que quedará registrado en tus confirmaciones (commits).
 
 git config --global user.email "tu-correo@ejemplo.com"
-  -asocia el correo a tus commits (usa el correo de tu cuenta de GitHub o 
-   tu  dirección noreply de GitHub).
+
+Asocia el correo a tus commits (usa el correo de tu cuenta de GitHub o tu dirección noreply de GitHub).
 
 git config --list
-  -muestra la configuración global activa.
-  
+
+Muestra la configuración global activa para verificar nombre, correo y ajustes guardados.
+
 ---CONEXION A GITHUB---
-git init
-  -git init: inicializa un repositorio Git local (crea la carpeta    
-   oculta .git para seguir los cambios).
 
 cd ~/ruta/a/tu/repositorio
-  -cd ~/ruta/a/tu/repositorio: mueve la terminal a la carpeta local donde 
-   está tu README.md y tus archivos.
-   
-git branch -M main
-   -git branch -M main: establece main como nombre de la rama principal.
 
-    Verificación: ejecuta GIT STATUS y confirma que indica que estás en la  
-    rama main.
-    
+Mueve la terminal a la carpeta local donde guardas tu proyecto (por ejemplo ~/Projects/Practice-kali), tu README.md y tus archivos.
+
+git init
+
+Inicializa un repositorio Git local creando la carpeta oculta .git para rastrear cambios.
+
+git branch -M main
+
+Establece o renombra main como la rama principal.
+
+Verificación: ejecuta git status y confirma que indica que estás en la rama main.
+
 ---CONECTAR AL REPOSITORIO DESEADO---
-git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-  -git remote add origin <URL>: enlaza tu repositorio local con el de 
-   GitHub  usando el nombre corto origin
- 
+
+git remote add origin [https://github.com/TU_USUARIO/TU_REPOSITORIO.git](https://github.com/TU_USUARIO/TU_REPOSITORIO.git)
+
+Enlaza tu repositorio local con el remoto de GitHub usando el nombre corto (alias) origin.
+
 git remote -v
-  -git remote -v: muestra las URLs configuradas para descargar (fetch) y  
-   subir (push) cambios.
-   
----ACTUALIZAR Y SUBIR EL README---
+
+Muestra las URLs configuradas para descargar (fetch) y subir (push) cambios.
+
+---ACTUALIZAR Y SUBIR EL README Y ARCHIVOS---
+
 git status
-  -git status: revisa qué archivos fueron creados o modificados.
+
+Revisa qué archivos son nuevos, fueron modificados, eliminados o están en el área de preparación.
 
 git add README.md
-  -git add README.md: prepara README.md en el área de preparación (staging) para incluirlo en el guardado.
-  
-git commit -m ""
-  -git commit -m "...": guarda los cambios preparados en el historial  
-   local   con un mensaje claro.
-   
- git push -u origin main
-   -git push -u origin main: sube los commits de main a GitHub (origin) y  
-    guarda -u para que en futuras subidas baste con git push
 
+Prepara README.md en el área de preparación (staging) para incluirlo en la próxima confirmación.
 
----ACTUALIZAR URL DEL REPO DE GIT---
-git remote set-url origin https://github.com/noteby1236/Kali-linux_respository_of_practice_and_laboratory.git
+git add .
 
+Prepara todos los archivos modificados o nuevos dentro de la carpeta actual y sus subcarpetas.
 
----IMPORTANTE CLAVE DE TOKEN DE GITHUB---
+git commit -m "mensaje descriptivo"
 
+Guarda los cambios preparados en el historial local con un mensaje claro.
 
+git push -u origin main
 
+Sube los commits de main a GitHub (origin) y guarda -u (upstream) para que en futuras subidas baste con git push.
 
+---SINCRONIZACION Y RESOLUCION DE RAMAS---
+
+git pull origin main
+
+Descarga y fusiona los cambios de la rama main remota hacia tu rama local.
+
+git pull origin main --allow-unrelated-histories
+
+Permite unir dos historiales que empezaron por separado (por ejemplo, cuando el repo en GitHub ya tenía un README.md inicial y el local empezó aparte).
+
+git config pull.rebase false
+
+Configura Git para reconciliar ramas divergentes mediante fusión (merge) por defecto en lugar de detenerse a pedir estrategia.
+
+---CLAVE SSH Y ACTUALIZAR URL DEL REPO DE GIT---
+
+ssh-keygen -t ed25519 -C "tu-correo@ejemplo.com"
+
+Genera un par de llaves SSH modernas (~/.ssh/id_ed25519 privada y ~/.ssh/id_ed25519.pub pública) para autenticarte sin usar token HTTPS cada vez.
+
+eval "$(ssh-agent -s)" y ssh-add ~/.ssh/id_ed25519
+
+Inicia el agente SSH en segundo plano y carga tu llave privada en memoria para la sesión actual.
+
+cat ~/.ssh/id_ed25519.pub
+
+Muestra tu clave pública para copiarla completa y pegarla en GitHub (Settings → SSH and GPG keys → New SSH key). Nunca compartas id_ed25519 sin .pub.
+
+ssh -T git@github.com
+
+Comprueba que GitHub reconoce tu clave SSH y responde yes la primera vez para guardar la huella del servidor en ~/.ssh/known_hosts.
+
+git remote set-url origin [https://github.com/noteby1236/Kali-linux_respository_of_practice_and_laboratory.git](https://github.com/noteby1236/Kali-linux_respository_of_practice_and_laboratory.git)
+
+Actualiza la URL del remoto origin a una dirección HTTPS específica.
+
+git remote set-url origin git@github.com:noteby1236/Kali-linux_respository_of_practice_and_laboratory..git
+
+Cambia el remoto origin de HTTPS a SSH para subir y descargar usando tu llave SSH.
+
+---HISTORIAL, LIMPIEZA Y IMPORTANTE CLAVE DE TOKEN DE GITHUB---
+
+git log --oneline -n 6
+
+Muestra un resumen en una línea de los últimos 6 commits y sus identificadores (hashes) para revisar el historial.
+
+git checkout -b main-limpia dfe7af0
+
+Crea una nueva rama main-limpia a partir de un commit base limpio (dfe7af0) para sacar del historial una confirmación que contenga un secreto.
+
+git checkout -B main main-limpia y git branch -d main-limpia
+
+Reemplaza la rama main por la rama limpia y elimina la rama temporal main-limpia.
+
+Regla de seguridad con tokens (GH013 - GitHub Push Protection): nunca guardes Personal Access Tokens, contraseñas ni claves privadas dentro de archivos subidos a Git o en el historial de commits. Si un token queda expuesto en un archivo o commit, revócalo de inmediato en GitHub, retira el archivo o limpia el historial antes de hacer push, y mantén notas sensibles fuera del repositorio o listadas en .gitignore.
