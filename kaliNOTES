@@ -127,3 +127,96 @@ git checkout -B main main-limpia y git branch -d main-limpia
 Reemplaza la rama main por la rama limpia y elimina la rama temporal main-limpia.
 
 Regla de seguridad con tokens (GH013 - GitHub Push Protection): nunca guardes Personal Access Tokens, contraseñas ni claves privadas dentro de archivos subidos a Git o en el historial de commits. Si un token queda expuesto en un archivo o commit, revócalo de inmediato en GitHub, retira el archivo o limpia el historial antes de hacer push, y mantén notas sensibles fuera del repositorio o listadas en .gitignore.
+
+
+
+--- COMANDOS BÁSICOS DE NAVEGACIÓN EN KALI ---
+pwd
+
+- Muestra la ruta de la carpeta en la que estás trabajando actualmente.
+
+ls
+
+- Lista los archivos y carpetas del directorio actual.
+
+ls -la
+
+- Muestra también los archivos ocultos y detalles como permisos, propietario y tamaño.
+
+cd nombre_de_carpeta
+
+- Entra en la carpeta indicada.
+
+cd ..
+
+- Sube un nivel en la estructura de carpetas.
+
+cd ~
+
+- Regresa a tu carpeta personal (home).
+
+mkdir nombre_de_carpeta
+
+- Crea una carpeta nueva en la ubicación actual.
+
+touch nombre_de_archivo.txt
+
+- Crea un archivo vacío si no existe; si ya existe, actualiza su fecha de modificación.
+
+cat nombre_de_archivo.txt
+
+- Muestra el contenido de un archivo de texto en la terminal.
+
+less nombre_de_archivo.txt
+
+- Abre un archivo de texto para leerlo por partes. Pulsa q para salir.
+
+--- IDENTIFICAR EL EQUIPO Y SUS INTERFACES DE RED ---
+hostname
+
+- Muestra el nombre asignado al equipo.
+
+ip a
+- Muestra las interfaces de red y sus direcciones IP.
+- Busca inet para ver direcciones IPv4 y inet6 para direcciones IPv6.
+- lo es la interfaz de loopback, usada para la comunicación interna del equipo.
+ip -br a
+- Muestra las interfaces y sus direcciones IP en un formato resumido.
+- Es útil para revisar rápidamente si una interfaz tiene una dirección asignada.
+ip link
+- Muestra las interfaces de red y su estado.
+- UP indica que la interfaz está habilitada; DOWN indica que está deshabilitada.
+ip route
+- Muestra las rutas que usa Kali para enviar tráfico a otras redes.
+- Una línea que comienza con default via indica la puerta de enlace predeterminada, normalmente el router o la interfaz de red virtual.
+
+--- COMPROBAR LA CONEXIÓN Y EL DNS ---
+ping -c 4 1.1.1.1
+- Envía cuatro paquetes de prueba a la dirección IP 1.1.1.1.
+- Sirve para comprobar si hay respuesta de red y observar el tiempo de ida y vuelta.
+- Si no responde, no significa necesariamente que tu conexión esté caída: algunos equipos o redes bloquean los paquetes de ping.
+getent hosts kali.org
+- Consulta el sistema de resolución de nombres para obtener direcciones IP asociadas a kali.org.
+- Sirve para comprobar si Kali puede resolver un nombre de dominio mediante DNS.
+ping -c 4 kali.org
+- Prueba la conexión usando un nombre de dominio en lugar de una dirección IP.
+- Si ping a una IP funciona, pero este comando no, podría haber un problema de resolución DNS. También puede ocurrir que el destino no responda a ping.
+
+--- REVISAR CONEXIONES Y EQUIPOS VISTOS POR LA MÁQUINA ---
+ss -tuln
+- Muestra sockets TCP y UDP que están escuchando conexiones.
+- -t: TCP; -u: UDP; -l: en escucha; -n: muestra números de puertos y direcciones sin resolver nombres.
+- Permite observar qué servicios podrían estar esperando conexiones en tu propio equipo.
+ip neigh
+- Muestra la tabla de vecinos de la red local, normalmente direcciones IP y MAC que Kali ha aprendido mediante ARP o mecanismos equivalentes.
+- No es un escáner: solo muestra información que el sistema ya conoce y puede estar vacía si aún no ha habido comunicación con otros equipos.
+
+--- ORDEN SUGERIDO PARA PRACTICAR ---
+Ejecuta estos comandos uno por uno y anota qué resultado obtienes:
+hostname
+ip -br a
+ip route
+ping -c 4 1.1.1.1
+getent hosts kali.org
+ss -tuln
+ip neigh
