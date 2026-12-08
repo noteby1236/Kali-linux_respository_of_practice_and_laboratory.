@@ -1,3 +1,30 @@
+Nota importante: Bitácora de aprendizaje en progreso
+ Este repositorio y sus apuntes son notas de aprendizaje personal redactadas mientras doy mis primeros
+ pasos en Kali Linux, redes y ciberseguridad 
+ (con enfoque en hacking ético y comprensión de vulnerabilidades para prevenirlas y corregirlas).
+
+ Posibles imprecisiones: 
+ 
+ al tratarse de un proceso inicial de estudio, algunas explicaciones 
+ o definiciones pueden estar incompletas o contener errores que iré corrigiendo y actualizando a medida que avance.
+
+ Por qué puede servirte: 
+ 
+ si también estás empezando, aquí verás el punto de partida, 
+ los errores comunes, los lineamientos que sigo y el progreso real   con constancia y práctica.
+
+ Material de estudio y referencias: 
+ 
+ iré incorporando notas, guías y referencias de videos o recursos que 
+ utilice para que sirvan como punto de partida para explorar los temas.
+ 
+ videos:
+ 
+ Curso KALI LINUX COMPLETO 2027 | Aprende HACKING ÉTICO
+ por:RINKU
+ https://youtu.be/P7jvr_dnD8U?si=sT0OhfcnkFtxAmkA
+ 
+
 ---COMANDOS DE GIT CON KALI PARA EL REPOSITORIO DE GITHUB---
 
 git --version
@@ -131,6 +158,16 @@ Regla de seguridad con tokens (GH013 - GitHub Push Protection): nunca guardes Pe
 
 
 --- COMANDOS BÁSICOS DE NAVEGACIÓN EN KALI ---
+
+setxkbmap latam
+
+- Setea el teclado al de latam
+
+setxkbmap -query
+
+- Revisa la configuración de teclado actual
+
+
 pwd
 
 - Muestra la ruta de la carpeta en la que estás trabajando actualmente.
@@ -141,8 +178,30 @@ ls
 
 ls -la
 
-- Muestra también los archivos ocultos y detalles como permisos, propietario y tamaño.
+- Muestra también los archivos ocultos y detalles como permisos, propietario y tamaño(muy util si atacamos, tambien puede interveneir
+  en el ESCALAMIENTO DE PRIVILEGIOS).
 
+ls (ruta deseada)
+
+- Esto nos va a listar los archivos y carpetas del directorio puesto sin cambiar de directorio.
+
+ls --help
+
+- muestra informaciòn con los atributos de ls.
+
+LS PUEDE SER USADO CON NMAP ejemplo:
+	nmap -h
+  (herramienta de nmap; atributo de ls)
+  - muestra atributos de como usar nmap.
+  importante:
+  --- NMAP ---
+
+ 	man nmap
+  
+
+
+- Muestra el manual de nmap.
+   
 cd nombre_de_carpeta
 
 - Entra en la carpeta indicada.
@@ -154,6 +213,10 @@ cd ..
 cd ~
 
 - Regresa a tu carpeta personal (home).
+
+cd ../..
+
+- Regresa al directorio raiz (/).
 
 mkdir nombre_de_carpeta
 
@@ -170,6 +233,185 @@ cat nombre_de_archivo.txt
 less nombre_de_archivo.txt
 
 - Abre un archivo de texto para leerlo por partes. Pulsa q para salir.
+
+tree
+
+- abre un arbol de estructura del directorio y subs directorios en el que me encuentro
+
+whoami
+
+- nos dice quienes somos, mi user
+
+su (username)
+
+- nos cambia al usuario elegido(nos pide la contraseña de ese user)
+
+--- COMANDOS DE BUSQUEDA ---
+
+wich nmap
+
+- Nos dice donde esta el binario de nmap  
+
+find
+
+- Busqueda a base de parametros
+	ejemplos:
+	find / -name *.txt
+	busca en el directorio raiz filtrado por nombre todos los archivos de tipo txt.
+	saldra error porque no tenemos permiso
+	
+	find / -type f -name *.txt 
+	Busca en el directorios de tipo archivo(f:file) que terminen en txt.
+	otra vez no tendremos permisos, somos usuarios sin privilegios del sistema(root)
+	aun asi parece encontrar algunos los cuales si tenemos permisos
+	
+	ojo: podemos tener permisos de super usuarios para no tener permisos denegados con uso
+	del comando sudo
+	
+find /etc -type f -name apache2
+
+- buscamos en el directorio etc de tipo archivo filtro por nombre en apache2(busqueda de directorios de carpetas especificas)
+  no tendremos permisos para listar informaciòn, pero si saldran algunos(podemos ir a esos)
+  
+sudo find /etc -type f -name apache2
+
+- Nos da permisos de super usuarios y encontrara archivos que antes no podiamos(pide la password de tu user)
+
+find ./ -type d -name user
+
+- busca desde home del tipo directorio (d) por nombre y el usuario buscado, nos saldra permiso denegado,
+  por ser usuarios sin privilegios, al implementar el comando sudo nos da permisos super usuarios.
+  
+find ./ -type d -name Downloads
+
+- Busca desde el directorio raiz (DONDE ESTOY PARADO) archivos de tipo descarga por nombre
+  Ojo: Si busco desde el directorio raiz tengo que estar en el, por ejemplo si lo hago desde
+  /home/kali/Projects/Practice-kali no imprime nada porque ni topa a las descargas
+  este directorio no conoce a las descargas, me encuentro dentro del Practice-kali
+
+find -help
+
+- Nos va a mostrar las opciones con este comando, es util usarlo para buscar
+  como archivos solo ejecutables, con permisos de escritura, archivos de solo vista,
+  tamaño especifico, y muchas mas opciones.
+
+--- COMODINES ---
+
+*
+
+- muestra todo lo que venga despues o antes
+	Ejemplos:
+	
+	find /etc -type f -name apache2.*
+	busca en el directorio /etc tipos archivo (f:file) con nombre apache2 y 
+	todo lo que venga despues con la extension sea txt, php o vacia (.*)
+	
+	Nos seguira saliendo los permisos denegados por ser usuarios sin privilegios,
+	podemos arreglar esto obteniendo permisos de super usuarios con el comando sudo
+	ya mencionado
+	NOS PEDIRA PASSWORD, ES NORMAL
+	
+	Sale el .conf, sirve para buscar archivos de configuraciòn en un sistema.
+
+?
+
+- va a buscar cualquier letra, incluso numeros
+	Ejemplos:
+	
+	find /etc -type f -name apache?
+	busca en el directorio /etc tipos archivo (f:file) con nombre apache concatenado a cualquier
+	letra o numero
+	
+	Saldra igual denegaciòn de permisos, usar sudo
+
+()
+
+- igual que el anterior pero para indicar ciertos numero o letras
+	Ejemplos:
+	
+	find /etc -type f -name [a,b,c,d,e,f]pache2
+	Prueba todas las letras dentro de las indicaciones de los corchetes
+
+--- FILTRADO POR COMANDO GREP ---
+
+ls -l | grep 4096
+
+- ls -l lista los elementos de la carpeta actual en formato detallado 
+  sin incluir archivos ocultos que empiezan con .; para verlos se usa ls -la).
+  El carácter | (pipe o tubería) envía la salida de ls -l como entrada hacia grep.
+
+  grep 4096 filtra y muestra únicamente las líneas que contienen el texto 4096
+  (en ls -l suele coincidir con el tamaño de 4096 bytes, habitual en carpetas, aunque
+   grep busca texto en toda la línea y no solo en la columna de tamaño).
+
+ls -la | grep .pid
+
+- solamente devuelve los resultados por pid
+
+man grep
+
+- nos brinda el manual de grep
+
+ls | grep downloads
+
+- Este comando no nos mostrara nada por kali es sensible a mayusculas 
+  (Desktop  Documents  Downloads  Music  Pictures  Projects  Public  README.md  Templates  Videos)
+
+ls | grep -i downloads
+
+- Encuentra la carpeta descargas gracias al atributo -i, ignorando por completo la sensibilidad a mayusculas (-i / ignore case).
+  └─$ ls | grep -i downloads
+  Downloads
+  
+  A tener en cuenta: ls solo revisa el nivel actual (no entra en subcarpetas). Si Downloads está 
+  en otra ruta —como /home/kali/Downloads mientras estás e ~/Projects/Practice-kali—, no aparecerá.
+  
+cat archivo | grep -n sint
+
+- busca las coincidencias dentro de un archivo dado
+  cat muestra el contenido de un archivo dado, mientras que luego grep busca coincidencias dadas
+  (sint en este caso) un ejemplo practico, es que podriamos obtener contraseñas, usuarios
+  o cualquier palabra con esto.
+  
+  ejemplo cat kaliNOTES | grep -n ls
+  	salida
+  	┌──(kali㉿kali)-[~/Projects/Practice-kali]
+	└─$ cat kaliNOTES | grep -n ls 
+		85:git config pull.rebase false
+		138:ls
+		142:ls -la
+		172:- Abre un archivo de texto para leerlo por partes. Pulsa q para salir.
+
+grep -r sint ./Downloads
+
+-grep busca líneas de texto que contengan el patrón sint dentro del contenido de los archivos
+ (distinguiendo mayúsculas y minúsculas por defecto).
+ r hace la búsqueda de forma recursiva dentro de ./Downloads y sus subcarpetas.
+ ./Downloads es la ruta relativa desde donde comienza la búsqueda
+ (si Downloads está en otra ruta, como ~/Downloads, debes indicar esa ruta).
+
+grep -r .php /etc/
+
+- grep busca líneas de texto que coincidan con el patrón indicado dentro del contenido de los archivos.
+
+- r hace la búsqueda de forma recursiva, entrando en /etc/ y en todas sus subcarpetas.
+
+- F ".php" busca literalmente la cadena .php (sin -F, el punto . actúa como comodín de "cualquier carácter").
+
+- /etc/ es la carpeta desde la cual empieza a revisar archivos.
+
+grep -r .php$ /etc/
+
+- lo mismo, pero le indica que solo busque las extensiones .php  gracias al: $(el final del comando)
+
+
+
+  
+
+  
+--- GESTION DE PESTAÑAS Y ORDEN ---
+
+
 
 --- IDENTIFICAR EL EQUIPO Y SUS INTERFACES DE RED ---
 hostname
@@ -189,6 +431,10 @@ ip link
 ip route
 - Muestra las rutas que usa Kali para enviar tráfico a otras redes.
 - Una línea que comienza con default via indica la puerta de enlace predeterminada, normalmente el router o la interfaz de red virtual.
+
+ifconfig
+
+- no se que hace, estudiar
 
 --- COMPROBAR LA CONEXIÓN Y EL DNS ---
 ping -c 4 1.1.1.1
